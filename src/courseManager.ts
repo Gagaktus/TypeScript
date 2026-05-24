@@ -1,16 +1,15 @@
 import { ICourse, IUser } from './interfaces.js';
-import { Course } from './course.js';
-import { Student, Teacher } from './user.js';
 import { Submission } from './submission.js';
 import { SubmissionStatus } from './enums.js';
 
+// Менеджер – единственный экземпляр (Singleton)
 export class CourseManager {
     private static instance: CourseManager;
     private courses: Map<string, ICourse> = new Map();
     private users: Map<string, IUser> = new Map();
     private submissions: Map<string, Submission> = new Map();
 
-    private constructor() {}
+    private constructor() {} // приватный конструктор
 
     static getInstance(): CourseManager {
         if (!CourseManager.instance) {
@@ -19,10 +18,12 @@ export class CourseManager {
         return CourseManager.instance;
     }
 
+    // Generic-метод для поиска по массиву
     findById<T extends { id: string }>(items: T[], id: string): T | undefined {
         return items.find(item => item.id === id);
     }
 
+    // Управление пользователями
     addUser(user: IUser): void {
         if (this.users.has(user.id)) throw new Error("User already exists");
         this.users.set(user.id, user);
@@ -32,6 +33,7 @@ export class CourseManager {
         return this.users.get(id);
     }
 
+    // Управление курсами
     addCourse(course: ICourse): void {
         if (this.courses.has(course.id)) throw new Error("Course already exists");
         this.courses.set(course.id, course);
@@ -45,6 +47,7 @@ export class CourseManager {
         return Array.from(this.courses.values()).filter(c => c.category === category);
     }
 
+    // Зачисление студента на курс
     enrollStudentToCourse(studentId: string, courseId: string): void {
         const student = this.users.get(studentId);
         const course = this.courses.get(courseId);
@@ -53,18 +56,21 @@ export class CourseManager {
         course.addStudent(student);
     }
 
+    // Назначение домашнего задания курсу
     assignHomeworkToCourse(homework: any, courseId: string): void {
         const course = this.courses.get(courseId);
         if (!course) throw new Error("Course not found");
         course.addHomework(homework);
     }
 
+    // Студент сдаёт домашку
     submitHomework(studentId: string, homeworkId: string, answer: string): Submission {
         const submission = new Submission(`sub_${Date.now()}`, studentId, homeworkId, answer);
         this.submissions.set(submission.id, submission);
         return submission;
     }
 
+    // Проверка домашнего задания (только учитель)
     gradeSubmission(submissionId: string, teacherId: string, score: number, feedback: string): void {
         const teacher = this.users.get(teacherId);
         if (!teacher || teacher.getRole() !== "Teacher") throw new Error("Only teachers can grade");
@@ -77,10 +83,12 @@ export class CourseManager {
         submission.gradedAt = new Date();
     }
 
+    // Получить все сдачи по домашнему заданию
     getSubmissionsForHomework(homeworkId: string): Submission[] {
         return Array.from(this.submissions.values()).filter(s => s.homeworkId === homeworkId);
     }
 
+    // Рейтинг студента по всем курсам (средний балл за проверенные домашки)
     getStudentAverageScore(studentId: string): Record<string, number> {
         const averages: Record<string, number> = {};
         for (const course of this.courses.values()) {

@@ -1,5 +1,6 @@
 import { ICourse, ILesson, IHomework, IUser } from './interfaces.js';
 
+// Курс содержит уроки, студентов, домашние задания (композиция)
 export class Course implements ICourse {
     public lessons: ILesson[] = [];
     public students: IUser[] = [];
@@ -13,6 +14,7 @@ export class Course implements ICourse {
         public teacherId: string
     ) {}
 
+    // Добавление урока с проверкой дубликатов
     addLesson(lesson: ILesson): void {
         if (this.lessons.some(l => l.id === lesson.id)) {
             throw new Error(`Lesson ${lesson.id} already exists`);
@@ -35,6 +37,7 @@ export class Course implements ICourse {
         this.homeworks.push(homework);
     }
 
+    // Заглушка: реальный расчёт производится в CourseManager
     getAverageScoreForStudent(studentId: string): number {
         return 0;
     }

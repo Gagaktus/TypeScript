@@ -1,5 +1,6 @@
 import { UserRole, DifficultyLevel, SubmissionStatus } from './enums.js';
 
+// Интерфейс пользователя
 export interface IUser {
     id: string;
     name: string;
@@ -8,13 +9,15 @@ export interface IUser {
     getRole(): UserRole;
 }
 
+// Интерфейс урока
 export interface ILesson {
     id: string;
     title: string;
     content: string;
-    order: number;
+    order: number;          // порядок в курсе
 }
 
+// Интерфейс домашнего задания
 export interface IHomework {
     id: string;
     title: string;
@@ -24,6 +27,7 @@ export interface IHomework {
     maxScore: number;
 }
 
+// Интерфейс попытки сдачи
 export interface ISubmission {
     id: string;
     studentId: string;
@@ -36,6 +40,7 @@ export interface ISubmission {
     gradedAt: Date | null;
 }
 
+// Интерфейс курса
 export interface ICourse {
     id: string;
     title: string;

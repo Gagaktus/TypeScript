@@ -1,5 +1,6 @@
 import { ILesson } from './interfaces.js';
 
+// Реализация урока
 export class Lesson implements ILesson {
     constructor(
         public readonly id: string,

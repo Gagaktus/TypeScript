@@ -1,6 +1,7 @@
 import { IHomework } from './interfaces.js';
 import { DifficultyLevel } from './enums.js';
 
+// Реализация домашнего задания с валидацией maxScore
 export class Homework implements IHomework {
     constructor(
         public readonly id: string,
